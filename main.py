@@ -1,4 +1,7 @@
-"""Print one text from an empty desk mug at 3 PM."""
+"""Write one text from an empty desk mug at 3 PM to entry.txt."""
+
+import os
+from pathlib import Path
 
 TEXT = (
     "psst, it's me, your mug. It's 3pm, I'm bone dry, and you're fading too. "
@@ -7,6 +10,9 @@ TEXT = (
 
 
 def main() -> None:
+    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
+    out_dir.mkdir(parents=True, exist_ok=True)
+    (out_dir / "entry.txt").write_text(TEXT + "\n", encoding="utf-8")
     print(TEXT)
 
 
